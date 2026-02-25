@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Operation Surya Rising - Ultimate Edition</title>
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at center, #111827 40%, #000);
+    color: #00ffc3;
+    font-family: Consolas, monospace;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+ 
+
+/* SUN */
+.sun {
+    position: fixed;
+    bottom: -250px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, #ffae00, #ff4500);
+    border-radius: 50%;
+    opacity: 0;
+    transition: 3s ease;
+    z-index: -1;
+}
+.sun.active {
+    bottom: 40%;
+    opacity: 0.25;
+}
+.sun.bright {
+    opacity: 0.6;
+    box-shadow: 0 0 100px orange;
+}
+
+ 
+
+/* CONTAINER */
+.container {
+    width: 70%;
+    margin: 100px auto;
+    border: 2px solid #00ffc3;
+    padding: 30px;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.7);
+    box-shadow: 0 0 20px #00ffc3;
+}
+.hidden { display: none; }
+
+ 
+
+/* INPUT */
+input {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    text-align: center;
+}
+.shake {
+    animation: shake 0.4s;
+}
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+ 
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    margin-top: 15px;
+    background: #00ffc3;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+ 
+
+/* PROGRESS */
+.progress {
+    background: #1f2937;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+.bar {
+    height: 22px;
+    width: 0%;
+    background: linear-gradient(90deg, #00ffc3, #00bfff);
+    border-radius: 6px;
+    transition: width 2s ease;
+}
+
+ 
+
+/* FINAL */
+#final {
+    font-size: 24px;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px #00ffc3; }
+    to { text-shadow: 0 0 25px #00ffc3; }
+}
+
+ 
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+ 
+
+/* FIREWORK */
+.firework {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    to {
+        transform: scale(15);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+ 
+
+<body>
+
+ 
+
+<div class="sun" id="sun"></div>
+
+ 
+
+<h1>🔐 CLASSIFIED: OPERATION SURYA RISING</h1>
+
+ 
+
+<div class="container" id="login">
+    <h2>Enter Security Passcode</h2>
+    <input type="password" id="pass" placeholder="Access Code">
+    <br>
+    <button onclick="unlock()">Authenticate</button>
+</div>
+
+ 
+
+<div class="container hidden" id="boot"></div>
+
+ 
+
+<div class="container hidden" id="analysis">
+    <h2>🧠 AI Leadership Scan: Suraj</h2>
+
+ 
+
+    <p>Leadership Index</p>
+    <div class="progress"><div class="bar" id="b1"></div></div>
+
+ 
+
+    <p>Crisis Handling</p>
+    <div class="progress"><div class="bar" id="b2"></div></div>
+
+ 
+
+    <p>Meeting Survival Rate</p>
+    <div class="progress"><div class="bar" id="b3"></div></div>
+
+ 
+
+    <p>Coffee Optimization Engine</p>
+    <div class="progress"><div class="bar" id="b4"></div></div>
+
+ 
+
+    <button onclick="startVoting()">🗳️ Initiate Team Vote</button>
+</div>
+
+ 
+
+<div class="container hidden" id="voting">
+    <h2>Gathering Team Approval...</h2>
+    <h1 id="voteCount">0%</h1>
+</div>
+
+ 
+
+<div class="container hidden" id="final">
+    🏆 CERTIFIED LEGENDARY IT COMMANDER 🏆 <br><br>
+    Suraj 4.0 Successfully Installed <br><br>
+    ✔ Stability Mode: Maximum <br>
+    ✔ Team Confidence: Boosted <br>
+    ✔ Leadership Aura: Radiating ☀️ <br><br>
+    🚀 Zero Downtime Leadership <br><br>
+    Next Upgrade Scheduled: 365 Days Later 😎 <br><br>
+    HAPPY BIRTHDAY SURAJ SIR 🎂
+</div>
+
+ 
+
+<script>
+function unlock(){
+    const pass = document.getElementById("pass");
+    if(pass.value === "suraj"){
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("boot").classList.remove("hidden");
+        startBoot();
+    } else {
+        pass.classList.add("shake");
+        setTimeout(()=>pass.classList.remove("shake"),400);
+        alert("🚨 Unauthorized Access Attempt Detected");
+    }
+}
+
+ 
+
+const logs = [
+"Secure handshake initiated...",
+"Authenticating Suraj identity...",
+"Leadership checksum validated ✔",
+"Experience modules loaded ✔",
+"Age increment detected (+1)",
+"Launching AI analysis..."
+];
+
+ 
+
+let i=0;
+function startBoot(){
+    if(i<logs.length){
+        document.getElementById("boot").innerHTML += logs[i]+"<br>";
+        i++;
+        setTimeout(startBoot,800);
+    } else {
+        setTimeout(()=>{
+            document.getElementById("boot").classList.add("hidden");
+            document.getElementById("analysis").classList.remove("hidden");
+            document.getElementById("sun").classList.add("active");
+            animateBars();
+        },1000);
+    }
+}
+
+ 
+
+function animateBars(){
+    document.getElementById("b1").style.width="96%";
+    document.getElementById("b2").style.width="94%";
+    document.getElementById("b3").style.width="99%";
+    document.getElementById("b4").style.width="100%";
+}
+
+ 
+
+function startVoting(){
+    document.getElementById("analysis").classList.add("hidden");
+    document.getElementById("voting").classList.remove("hidden");
+    let count=0;
+    let interval=setInterval(()=>{
+        count+=5;
+        document.getElementById("voteCount").innerText=count+"%";
+        if(count>=100){
+            clearInterval(interval);
+            deploy();
+        }
+    },100);
+}
+
+ 
+
+function deploy(){
+    document.getElementById("voting").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    document.getElementById("sun").classList.add("bright");
+    launchConfetti();
+    launchFireworks();
+}
+
+ 
+
+function launchConfetti(){
+    for(let i=0;i<80;i++){
+        let conf=document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        conf.style.animationDuration=(Math.random()*2+2)+"s";
+        document.body.appendChild(conf);
+    }
+}
+
+ 
+
+function launchFireworks(){
+    for(let i=0;i<20;i++){
+        let fw=document.createElement("div");
+        fw.classList.add("firework");
+        fw.style.left=Math.random()*100+"vw";
+        fw.style.top=Math.random()*60+"vh";
+        fw.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(fw);
+    }
+}
+</script>
+
+ 
+
+</body>
+</html>
